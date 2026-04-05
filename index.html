@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creativa Mente</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Creativa<span>Mente</span></div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#pedidos" class="btn-nav">Hacer Pedido</a></li>
+        </ul>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Tu creatividad, <span class="highlight">en nuestras manos.</span></h1>
+            
+            <div class="cuadro-aviso">
+                <p>AVISO: Esto es para facilitar el tiempo del cliente, no nos hacemos responsables con el fin del pedido.</p>
+            </div>
+
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3>- Pagos</h3>
+                    <p>Tienes que cancelar el 50% para poder agregar tu pedido a la lista, y al terminar el otro 50%.</p>
+                </div>
+                <div class="info-card">
+                    <h3>- Prioridad</h3>
+                    <p>Si quieres que tu pedido esté como prioridad, tienes que pagar otro costo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pedidos" class="section bg-dark">
+        <h2 class="section-title white">Configura tu Pedido</h2>
+        <div class="form-container">
+            <div class="input-group">
+                <label>Tu Nombre Completo</label>
+                <input type="text" id="nombre" placeholder="Ej. Andrea Carolina">
+            </div>
+
+            <div class="input-group">
+                <label>¿Qué trabajo necesitas?</label>
+                <select id="tipoTrabajo" onchange="actualizarOpciones()">
+                    <option value="">-- Selecciona una opción --</option>
+                    <option value="Lamina">Lámina de Exposición</option>
+                    <option value="Mapa">Mapa Mental o Conceptual</option>
+                    <option value="Triptico">Tríptico</option>
+                    <option value="Lapbook">Lapbook</option>
+                    <option value="Canva">Diseño en Canva</option>
+                    <option value="Dibujo">Dibujo Personalizado</option>
+                </select>
+            </div>
+
+            <div id="opciones-dinamicas" class="hidden">
+                <div class="input-group">
+                    <label>Tamaño o Tipo de Papel</label>
+                    <select id="material"></select>
+                </div>
+
+                <div class="input-group">
+                    <label>Color de la base (Cartulina/Hoja)</label>
+                    <input type="text" id="color" placeholder="Ej: Negra, Blanca, Azul...">
+                </div>
+
+                <div class="input-group">
+                    <label>¿Cómo quieres las imágenes/dibujos?</label>
+                    <select id="estilo">
+                        <option value="Hecho a mano">Hecho a mano</option>
+                        <option value="Impreso">Impreso</option>
+                        <option value="Mixto">Combinado</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Título o Tema del Trabajo</label>
+                    <input type="text" id="tema" placeholder="Ej. El Sistema Solar">
+                </div>
+
+                <div class="input-group">
+                    <label>Fecha deseada de entrega</label>
+                    <input type="date" id="fechaEntrega" onchange="validarFecha()">
+                    <span id="alerta-fecha" class="alerta"></span>
+                </div>
+
+                <div class="input-group">
+                    <label>Detalles adicionales</label>
+                    <textarea id="detalles" rows="4" placeholder="Instrucciones adicionales..."></textarea>
+                </div>
+
+                <div class="prioridad-box">
+                    <input type="checkbox" id="prioridad"> 
+                    <label for="prioridad">- Quiero mi pedido como PRIORIDAD (Costo extra)</label>
+                </div>
+
+                <button class="btn-whatsapp" onclick="enviarPedido()">Enviar Pedido a WhatsApp</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
